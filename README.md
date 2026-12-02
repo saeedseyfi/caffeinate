@@ -1,4 +1,20 @@
-# Caffeinate   (header: logo, one-liner "A macOS menu bar app that keeps your Mac awake for as long as you choose. Drag a dial, and it sleeps as usual when time is up.", macOS 13+ and v1.1.0 badges, commented-out demo GIF)
+<p align="center">
+  <img src="docs/icon.png" width="128" height="128" alt="Caffeinate icon: a coffee cup">
+</p>
+
+<h1 align="center">Caffeinate</h1>
+
+<p align="center">A macOS menu bar app that keeps your Mac awake for as long as you choose.<br>Drag a dial, and it sleeps as usual when time is up.</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-13%2B-blue" alt="macOS 13+">
+  <img src="https://img.shields.io/badge/version-1.1.0-orange" alt="Version 1.1.0">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
+</p>
+
+<!-- Demo GIF: record the panel, save as docs/demo.gif, then uncomment.
+<p align="center"><img src="docs/demo.gif" width="320" alt="Dragging the dial to set a time"></p>
+-->
 
 ## Why Caffeinate?
 
@@ -58,7 +74,7 @@ Version 1.1.0, a personal project. It does one job and is meant to stay small, s
 
 ## Contributing
 
-Bug reports and small fixes are welcome. (TODO: link Issues / CONTRIBUTING.md)
+Bug reports and small fixes are welcome on [GitHub Issues](https://github.com/saeedseyfi/caffeinate/issues).
 Please run `./build.sh` before sending a change, so the tests pass.
 
 ## License
