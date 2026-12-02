@@ -12,6 +12,19 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
 </p>
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/timer-dark.png"><img src="docs/screenshots/timer-light.png" width="272" alt="The panel while on: 1:00:00 left, until 14:43"></picture></p>
+
+<details>
+<summary>More states</summary>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/idle-dark.png"><img src="docs/screenshots/idle-light.png" width="240" alt="The panel while off, with 1 hour chosen"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/indefinite-dark.png"><img src="docs/screenshots/indefinite-light.png" width="240" alt="The panel on until turned off"></picture>
+</p>
+
+Off with a time chosen, and on until turned off. Screenshots follow your light or dark mode.
+</details>
+
 <!-- Demo GIF: record the panel, save as docs/demo.gif, then uncomment.
 <p align="center"><img src="docs/demo.gif" width="320" alt="Dragging the dial to set a time"></p>
 -->
