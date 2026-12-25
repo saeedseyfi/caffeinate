@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 A macOS menu bar app that keeps the Mac awake for a chosen time. One job, done well. Resist adding features.
 
 ## Commands
-- `./build.sh` — runs `swift test`, then builds a universal (arm64 + x86_64, macOS 13+), ad-hoc signed `build.noindex/Caffeinate.app`. `--install` also runs `Tools/relaunch.sh`.
+- `./build.sh` — runs `swift test` (skipped with a warning when only Command Line Tools are installed: no XCTest), then builds a universal (arm64 + x86_64, macOS 13+), ad-hoc signed `build.noindex/Caffeinate.app`. `--install` also runs `Tools/relaunch.sh`.
 - `swift test` — unit tests (only `CaffeinateCore` is tested). Single test: `swift test --filter CaffeinateCoreTests.<TestClass>/<testMethod>`.
 - `Tools/relaunch.sh` — after building, installs into /Applications and restarts, keeping the user's session. The user only sees fixes once this has run. It *moves* the bundle so only one Caffeinate.app exists on disk (Spotlight lists any second copy it has ever seen).
 - `Tools/selftest.sh [dir]` — **verify before handing back.** Runs in the background (never steals focus), opens the real panel through the click path in every state (incl. growing/shrinking while open) and checks window size == content size, top pinned under the menu item, on screen. Writes `report.txt` (must say `RESULT: PASS`) and a PNG per state — look at them. Uses a separate defaults suite, so it never touches the user's session.

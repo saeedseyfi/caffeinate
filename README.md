@@ -46,7 +46,7 @@ git clone https://github.com/saeedseyfi/caffeinate.git && cd caffeinate
 ./build.sh --install
 ```
 
-This runs the tests, builds a universal (Apple Silicon + Intel) app, moves it to `/Applications/Caffeinate.app` and launches it. Look for the cup in your menu bar.
+This runs the tests (skipped if you only have the Command Line Tools), builds a universal (Apple Silicon + Intel) app, moves it to `/Applications/Caffeinate.app` and launches it. Look for the cup in your menu bar.
 
 The build is signed ad hoc. It runs on the Mac that built it; to share it with others, sign it with a Developer ID and notarize it.
 

@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Builds build.noindex/Caffeinate.app (universal: Apple Silicon + Intel, macOS 13+).
-#   ./build.sh             build + run tests
+#   ./build.sh             build + run tests (tests are skipped without Xcode)
 #   ./build.sh --install   also replace /Applications/Caffeinate.app and launch it
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -11,9 +11,26 @@ BUILD_NUMBER=$(date +%Y%m%d%H%M)
 APP=build.noindex/Caffeinate.app   # .noindex: Spotlight skips it, so only /Applications shows up
 
 mkdir -p build.noindex
-swift test --quiet
-swift build -c release --arch arm64 --arch x86_64
-BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/Caffeinate"
+# XCTest ships with Xcode, not with the Command Line Tools.
+if xcrun --find xctest >/dev/null 2>&1; then
+  swift test --quiet
+else
+  echo "warning: skipping unit tests (they need Xcode; only Command Line Tools found)" >&2
+fi
+
+# Build each architecture separately and join them: a single multi-arch `swift build` needs Xcode.
+# Separate scratch paths let the two builds run side by side.
+ARCHS=(arm64 x86_64)
+PIDS=()
+for ARCH in $ARCHS; do
+  swift build -c release --arch $ARCH --scratch-path .build/$ARCH &
+  PIDS+=($!)
+done
+for PID in $PIDS; do wait $PID; done
+BINS=()
+for ARCH in $ARCHS; do
+  BINS+=("$(swift build -c release --arch $ARCH --scratch-path .build/$ARCH --show-bin-path)/Caffeinate")
+done
 
 if [[ ! -f build.noindex/AppIcon.icns ]]; then
   swift Tools/make_icon.swift build.noindex/AppIcon.iconset
@@ -22,7 +39,7 @@ fi
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$BIN" "$APP/Contents/MacOS/Caffeinate"
+lipo -create $BINS -output "$APP/Contents/MacOS/Caffeinate"
 cp build.noindex/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cat > "$APP/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
